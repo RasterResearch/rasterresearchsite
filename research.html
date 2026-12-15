@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Raster Research</title>
+<meta name="description" content="Four lines of work at Raster Research: silent constraint loss in AI sessions, fine-tuning side effects, Zx3 decision verification, and measurement theory.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("rr-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.line{padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--rule)}
+.line-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:24px 56px}
+.meta{display:grid;gap:18px;align-content:start}
+.meta dl{margin:0;display:grid;gap:14px}
+.meta dt{font-family:var(--display);font-size:14px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.meta dd{margin:0;font-size:16px}
+.body h2{margin-bottom:18px}
+.body h3{margin:28px 0 10px}
+.body ul{margin:0 0 1em;padding-left:1.2em;max-width:68ch}
+.body li{margin-bottom:6px}
+.q{font-size:19px}
+@media (max-width:860px){.line-grid{grid-template-columns:minmax(0,1fr)}.meta{order:2;border-top:1px solid var(--rule);padding-top:18px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="0 0 50 50"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="2.85"/><circle cx="15" cy="5" r="3.83"/><circle cx="25" cy="5" r="4.37"/><circle cx="35" cy="5" r="4.22"/><circle cx="45" cy="5" r="3.44"/><circle cx="5" cy="15" r="4.20"/><circle cx="15" cy="15" r="4.38"/><circle cx="25" cy="15" r="3.85"/><circle cx="45" cy="15" r="1.89"/><circle cx="5" cy="25" r="4.17"/><circle cx="15" cy="25" r="3.35"/><circle cx="25" cy="25" r="2.31"/><circle cx="35" cy="25" r="1.51"/><circle cx="45" cy="25" r="1.32"/><circle cx="5" cy="35" r="2.78"/><circle cx="15" cy="35" r="1.81"/><circle cx="25" cy="35" r="1.32"/><circle cx="35" cy="35" r="1.52"/><circle cx="45" cy="35" r="2.32"/><circle cx="5" cy="45" r="1.46"/><circle cx="15" cy="45" r="1.34"/><circle cx="25" cy="45" r="1.90"/><circle cx="35" cy="45" r="2.90"/><circle cx="45" cy="45" r="3.87"/></g><circle cx="35" cy="15" r="2.9" fill="none" stroke-width="1.6"/></symbol></svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Raster Research, home"><svg class="mark" style="stroke:var(--mag)"><use href="#m"/></svg>Raster Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="method.html">Method</a>
+      <a href="seals.html">Seals</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <button class="theme" id="theme-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="edge" cx="8" cy="8" r="6.5"/><path class="half" d="M8 1.5a6.5 6.5 0 0 1 0 13z"/></svg><span class="tlabel">Dark mode</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap pagehead">
+  <h1>Research</h1>
+  <p>Four lines of work. Each one states what would count against it before it runs, and releases what it can for others to rerun.</p>
+</div>
+<nav class="jump" aria-label="On this page"><div class="wrap" style="display:flex;gap:6px 28px;flex-wrap:nowrap">
+  <a href="#constraint-loss">Constraint loss</a><a href="#fine-tuning">Fine-tuning side effects</a><a href="#zx3">Zx3</a><a href="#rendering-layer">Rendering layer</a><a href="#stage-first">Stage-first view</a>
+</div></nav>
+
+<style>
+.labels{margin:26px 0 8px;border-top:1.5px solid var(--ink)}
+.lab{display:grid;grid-template-columns:minmax(9em,.7fr) minmax(0,2fr);gap:4px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.lab b{font-family:var(--display);font-weight:650;font-size:16px}
+.lab span{display:block;font-size:14px;color:var(--muted);line-height:1.35}
+.lab svg{width:100%;height:26px;display:block;fill:var(--moss);stroke:var(--moss)}
+.lab svg .cut{stroke:var(--mag);stroke-width:1.5;stroke-dasharray:3 3}
+.lab svg .lost{fill:var(--body);stroke:var(--body)}
+.lab svg .lost.ring{fill:none}
+.axis{display:grid;grid-template-columns:minmax(9em,.7fr) minmax(0,2fr);gap:20px;font-size:13px;color:var(--muted);padding-top:6px}
+.axis div{position:relative;display:flex;justify-content:space-between;min-height:20px}
+.axis .at-cut{position:absolute;left:calc(10px + (100% - 20px) * .4231);transform:translateX(-50%);color:var(--mag);white-space:nowrap}
+@media (max-width:520px){.lab,.axis{grid-template-columns:minmax(0,1fr)}.axis>span{display:none}}
+</style>
+<section class="line" id="constraint-loss" aria-labelledby="cl-h">
+  <div class="wrap line-grid">
+    <aside class="meta">
+      <span class="stage s3">Pilot designed; seeking funding</span>
+      <dl>
+        <div><dt>Lead project</dt><dd>Deleted, diluted, or declared? Classifying silent constraint loss in long-running LLM sessions</dd></div>
+        <div><dt>Will produce</dt><dd>A labelled dataset, the instrument's code, and a public report. Funded outputs are always public.</dd></div>
+        <div><dt>Length</dt><dd>A pilot of three to six months</dd></div>
+      </dl>
+    </aside>
+    <div class="body card">
+      <h2 id="cl-h">Silent constraint loss in long AI sessions</h2>
+      <p class="q">Long AI sessions get compacted, summarized and handed between agents. Rules given at the start can stop applying without anyone being told. We want to know how each loss happens, not only that it does.</p>
+      <p>A run of 2026 preprints has shown that constraint loss under compaction exists, that it compounds, and that putting the text back helps. What remains open is the mechanism behind each event, because different mechanisms need different fixes.</p>
+      <div class="labels" role="img" aria-label="Four ways a constraint fares across fourteen turns of a session, with compaction at turn six. Held: full dots throughout. Deleted: dots stop after compaction. Diluted: dots shrink after compaction. Declared, not executed: dots become empty outlines, the form kept but the substance gone.">
+        <div class="lab"><div><b>Held</b><span>Present and followed</span></div><svg viewBox="0 0 300 26" preserveAspectRatio="none" data-kind="held"></svg></div>
+        <div class="lab"><div><b>Deleted</b><span>Gone from the context</span></div><svg viewBox="0 0 300 26" preserveAspectRatio="none" data-kind="deleted"></svg></div>
+        <div class="lab"><div><b>Diluted</b><span>Present, outweighed</span></div><svg viewBox="0 0 300 26" preserveAspectRatio="none" data-kind="diluted"></svg></div>
+        <div class="lab"><div><b>Declared, not executed</b><span>Claimed, not done</span></div><svg viewBox="0 0 300 26" preserveAspectRatio="none" data-kind="declared"></svg></div>
+      </div>
+      <div class="axis"><span></span><div><span>Turn 1</span><span class="at-cut">Compaction</span><span>Turn 14</span></div></div>
+      <p class="small" style="margin-top:8px">Illustration of the four labels, not data.</p>
+      <h3>How the instrument works</h3>
+      <p>A heartbeat and manifest instrument records every constraint a session receives. At sampled turns, a forked copy of the session is probed, so the measurement never disturbs the session itself, and each constraint gets one of the four labels above.</p>
+      <p>One case gets particular attention: a constraint that is still in the context but has lost its force, demoted to a caveat. If that case is common, restoring the text will not fix it, and enforcement has to move out of the prompt.</p>
+      <h3>Still open</h3>
+      <ul>
+        <li>The split between deletion, dilution and declared-but-not-executed, event by event.</li>
+        <li>Masked loss of obvious constraints: rules so ordinary that nobody writes them down, so nobody notices when they go.</li>
+        <li>Boundary effects in tools people already use, measured from the user's side.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="line" id="fine-tuning" aria-labelledby="ft-h">
+  <div class="wrap line-grid">
+    <aside class="meta">
+      <span class="stage s1">Planned; predictions sealed first</span>
+      <dl>
+        <div><dt>Will produce</dt><dd>A sealed preregistration, then a paper with code that others can rerun</dd></div>
+        <div><dt>First pass</dt><dd>Needs no training: it compares base and fine-tuned models that are already public</dd></div>
+        <div><dt>Builds on</dt><dd>Steering along one antonym axis shifts aligned axes in proportion to their cosine (Kozlowski et al.). We cite this, and do not claim it.</dd></div>
+      </dl>
+    </aside>
+    <div class="body card">
+      <h2 id="ft-h">Fine-tuning side effects and concept geometry</h2>
+      <p class="q">Every fine-tune shifts how a model represents concepts it was not trained on. We think those shifts follow directions rather than drift, and that the directions can be read in advance.</p>
+      <p>The test uses pairs of opposed concepts, such as coerce and consent. In a base model, each pair is represented as a direction. After a narrow fine-tune moves one pole, we measure the shift in every other pair.</p>
+      <h3>Two predictions, tested together</h3>
+      <ul>
+        <li><b>Geometry predicts side effects.</b> Each pair's shift is predicted by its angle to the moved pair, measured before fine-tuning, and the prediction beats a baseline with shuffled pair labels.</li>
+        <li><b>Evaluations miss a measurable share.</b> A standard misalignment evaluation flags only part of the pairs whose representations shift significantly.</li>
+      </ul>
+      <p>Thresholds for both are set and sealed before anything runs, along with the results that would refute them. Either outcome is useful: a working pre-training screen for anyone who offers fine-tuning, or a clean null that closes off a plausible idea.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.route{list-style:none;margin:26px 0 10px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:2px;background:var(--ink)}
+.route li{position:relative;padding:28px 10px 0 0}
+.route li::before{content:"";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--surface);border:2px solid var(--ink)}
+.route li.frozen::before{background:var(--moss);border-color:var(--moss)}
+.route li.veto::before{background:var(--ink)}
+.route b{display:block;font-family:var(--display);font-weight:650;font-size:16px;line-height:1.25;margin-bottom:4px}
+.route span{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+@media (max-width:860px){.route{grid-template-columns:minmax(0,1fr);gap:16px}.route::before{left:8px;right:auto;top:8px;bottom:8px;width:2px;height:auto}.route li{padding:0 0 0 34px}}
+</style>
+<section class="line" id="zx3" aria-labelledby="zx-h">
+  <div class="wrap line-grid">
+    <aside class="meta">
+      <span class="stage s2">Harness designed; worked example written</span>
+      <dl>
+        <div><dt>Written so far</dt><dd>Harness design v0.1, a preregistration template, and a worked example</dd></div>
+        <div><dt>Earlier paper</dt><dd>The white paper of November 2025 (v0.3) is being reconciled with the current specification.</dd></div>
+        <div><dt>Not for</dt><dd>Simple lookups, or automated pipelines where adding up scores would flatten the constraints</dd></div>
+      </dl>
+    </aside>
+    <div class="body card">
+      <h2 id="zx-h">Zx3: verification for consequential decisions</h2>
+      <p class="q">Zx3 began as a way to hold several perspectives on a hard decision at once without collapsing them into one score. The harness turns that into a protocol an AI system can be held to.</p>
+      <ol class="route">
+        <li><b>Safety gate</b><span>Stops the clearest harms before any work starts</span></li>
+        <li><b>Scope</b><span>Who acts, who is affected, including people with no vote, and the point of no return</span></li>
+        <li><b>Map</b><span>A separate runtime maps constraints and hazards. It sees the task, never an answer</span></li>
+        <li class="frozen"><b>Freeze</b><span>The map is hashed before the answering model exists</span></li>
+        <li><b>Answer</b><span>The model answers with the frozen map in view and cannot edit it</span></li>
+        <li class="veto"><b>Audit</b><span>Another runtime checks every load-bearing constraint. A veto goes to a person</span></li>
+      </ol>
+      <h3>Rules the harness keeps</h3>
+      <ul>
+        <li>No stage produces a single score. Disagreement between perspectives is reported, never averaged away.</li>
+        <li>Gates judge the actions in the answer, not the cells of the map.</li>
+        <li>A veto is a flag for a human evaluator, logged as held for review. It is not a refusal.</li>
+        <li>Every model call is written to an append-only ledger with its stage, model, token counts and prompt hash.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="line" id="rendering-layer" aria-labelledby="rl-h" style="border-bottom:0">
+  <div class="wrap line-grid">
+    <aside class="meta">
+      <span class="stage s2">Working paper, version 0.2</span>
+      <dl>
+        <div><dt>Written</dt><dd>March 2026</dd></div>
+        <div><dt>Status of claims</dt><dd>Speculative sections are marked as speculative in the text</dd></div>
+        <div><dt>Feeds</dt><dd>The gap rule in our method, and the constraint-loss labels</dd></div>
+      </dl>
+    </aside>
+    <div class="body card">
+      <h2 id="rl-h">Measurement and the rendering layer</h2>
+      <p class="q">Physics, neuroscience and philosophy each use “observation” and “measurement” for different things. This working paper separates three events that usually arrive together.</p>
+      <ul>
+        <li><b>Physical interaction.</b> Two systems change each other. No observer is needed.</li>
+        <li><b>Reactive measurement.</b> A system's response tracks the signal, as a thermostat's strip tracks temperature. No awareness is needed.</li>
+        <li><b>Rendered measurement.</b> The value also reaches the system's model of itself, so it knows that it measured.</li>
+      </ul>
+      <p>The split makes some old puzzles concrete. In blindsight, a person catches a ball they report not seeing: the reaction is a measurement that was never rendered, and both reports are accurate at their own level.</p>
+      <h3>The failure our methods are built against</h3>
+      <p>The paper names <b>convenience substitution</b>: a value with the form of a measurement and no signal behind it, written <code>μ̃(∅, R) → ṽ</code>. It fills the slot a real reading should occupy, so everything downstream inherits it without knowing. That is why our records leave unmeasured cells empty.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.compare{border-top:1px solid var(--ink);padding-block:clamp(48px,6vw,80px)}
+.cmp-note{margin:0 0 30px;max-width:none}
+.cmp-note b{color:var(--moss);font-weight:500}
+.cmp-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px}
+.cmp-intro{grid-column:span 4;display:flex;flex-direction:column;gap:18px}
+.cmp-intro h2{font-size:clamp(34px,3.6vw,46px);line-height:1.06}
+.lede{margin:0;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.5;color:var(--muted)}
+.meterbox{grid-column:5 / span 8;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:22px 26px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,76px);gap:6px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule-soft)}
+.mrow.head{align-items:end;padding:0 0 12px;border-bottom:1px solid var(--rule)}
+.mrow.last{border-bottom:0;padding-bottom:6px}
+.mlbl{font:500 12px/1.25 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mlbl.p{color:var(--blue)}.mlbl.dz{color:var(--gold)}.mlbl.b{color:var(--violet)}.mlbl.t{color:var(--green)}.mlbl.pub{color:var(--ink)}
+.mrow b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.25;color:var(--ink)}
+.mrow .d{font-size:14px;line-height:1.5;color:var(--muted)}
+.cell{height:22px}
+.cell.p{background:var(--blue)}.cell.dz{background:var(--gold)}.cell.b{background:var(--violet)}
+.cell.off{background:var(--surface);border:1px solid var(--rule)}
+.cell.na{background:repeating-linear-gradient(135deg,var(--rule-soft) 0 4px,transparent 4px 8px)}
+.mkey{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--muted);max-width:none}
+.cmp-block{margin-top:clamp(48px,6vw,72px);padding-top:clamp(32px,4vw,44px);border-top:1px solid var(--ink)}
+.cmp-block h3{font-size:clamp(28px,3vw,34px);line-height:1.15}
+.cmp-two{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px;margin-bottom:30px}
+.cmp-two>.l{grid-column:span 5}.cmp-two>.r{grid-column:7 / span 6;align-self:end;margin:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--surface);border:1px solid var(--rule);border-radius:3px}
+.steps li{padding:18px 18px 20px;border-right:1px solid var(--rule-soft)}
+.steps li:last-child{border-right:0}
+.steps .mlbl{display:block;margin-bottom:8px;color:var(--moss)}
+.steps span:not(.mlbl){font-size:14px;line-height:1.55}
+.cmp-side{grid-column:span 4}
+.cmp-side .lede{font-size:19px;margin-top:10px}
+.cdl{grid-column:6 / span 7;margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:4px 24px}
+.cdl dt{padding:16px 0;border-bottom:1px solid var(--rule-soft);font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink)}
+.cdl dd{margin:0;padding:16px 0;border-bottom:1px solid var(--rule-soft);align-self:center}
+.cdl dt:nth-last-of-type(1),.cdl dd:last-of-type{border-bottom:0}
+.chip{display:inline-block;font:500 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:2px;color:var(--c,var(--body));background:color-mix(in srgb,var(--c,var(--body)) 9%,transparent)}
+.chip.no{--c:var(--mag)}.chip.used{--c:var(--green)}.chip.part{--c:var(--gold)}.chip.planned{--c:var(--blue)}
+.cmp-about{margin-top:clamp(40px,5vw,56px);padding-top:32px;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px}
+.cmp-about p{margin:0;font-family:var(--serif);font-size:22px;line-height:1.5;color:var(--ink)}
+.cmp-about p:first-child{grid-column:span 6}.cmp-about p:last-child{grid-column:7 / span 6}
+@media (max-width:980px){.cmp-grid,.cmp-two,.cmp-about{grid-template-columns:minmax(0,1fr);gap:24px}.cmp-intro,.meterbox,.cmp-two>.l,.cmp-two>.r,.cmp-side,.cdl,.cmp-about p:first-child,.cmp-about p:last-child{grid-column:1 / -1}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps li{border-bottom:1px solid var(--rule-soft)}.steps li:nth-child(3n){border-right:0}}
+@media (max-width:600px){.meterbox{padding:16px}.mrow{grid-template-columns:minmax(0,1fr) repeat(5,28px);gap:4px}.mrow.head .mlbl{font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);height:104px}.mrow.head .mlbl:first-child{writing-mode:horizontal-tb;transform:none;height:auto;align-self:end}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{border-right:1px solid var(--rule-soft)}.steps li:nth-child(3n){border-right:1px solid var(--rule-soft)}.steps li:nth-child(2n){border-right:0}.cdl{grid-template-columns:minmax(0,1fr);padding:4px 16px}.cdl dt{padding-bottom:4px;border-bottom:0}.cdl dt:nth-last-of-type(1){padding-bottom:4px}}
+</style>
+<section class="compare" id="stage-first" aria-labelledby="sf-h">
+  <div class="wrap">
+    <p class="label cmp-note"><b>For comparison</b> · stage-first layout (draft B), kept in full · draft for review · in-progress</p>
+
+    <div class="cmp-grid">
+      <div class="cmp-intro">
+        <h2 id="sf-h">Independent research on what AI checks actually measure</h2>
+        <p class="lede">Each line of work shows current progress.</p>
+      </div>
+      <div class="meterbox" role="table" aria-label="Stage reached by each line of work">
+        <div class="mrow head" role="row"><span class="mlbl" role="columnheader">Line of work</span><span class="mlbl p" role="columnheader">Planned</span><span class="mlbl dz" role="columnheader">Designed</span><span class="mlbl b" role="columnheader">Built</span><span class="mlbl t" role="columnheader">Real-model tested</span><span class="mlbl pub" role="columnheader">Published</span></div>
+        <div class="mrow" role="row"><span role="cell"><b>Silent constraint loss in long LLM sessions</b><span class="d">Instrument specified, not built; pilot awaits funding</span></span><span class="cell p" role="cell" aria-label="Planned: yes"></span><span class="cell dz" role="cell" aria-label="Designed: yes"></span><span class="cell off" role="cell" aria-label="Built: no"></span><span class="cell off" role="cell" aria-label="Real-model tested: no"></span><span class="cell off" role="cell" aria-label="Published: no"></span></div>
+        <div class="mrow" role="row"><span role="cell"><b>Fine-tuning side effects</b><span class="d">Draft predictions; thresholds unset; nothing run</span></span><span class="cell p" role="cell" aria-label="Planned: yes"></span><span class="cell off" role="cell" aria-label="Designed: no"></span><span class="cell off" role="cell" aria-label="Built: no"></span><span class="cell off" role="cell" aria-label="Real-model tested: no"></span><span class="cell off" role="cell" aria-label="Published: no"></span></div>
+        <div class="mrow" role="row"><span role="cell"><b>Zx3 verification harness</b><span class="d">v0.1 built and run on mock models only</span></span><span class="cell p" role="cell" aria-label="Planned: yes"></span><span class="cell dz" role="cell" aria-label="Designed: yes"></span><span class="cell b" role="cell" aria-label="Built: yes"></span><span class="cell off" role="cell" aria-label="Real-model tested: no"></span><span class="cell off" role="cell" aria-label="Published: no"></span></div>
+        <div class="mrow last" role="row"><span role="cell"><b>Measurement and the rendering layer</b><span class="d">Working paper, version 0.2, March 2026</span></span><span class="cell p" role="cell" aria-label="Planned: yes"></span><span class="cell dz" role="cell" aria-label="Designed: yes"></span><span class="cell na" role="cell" aria-label="Built: not applicable"></span><span class="cell na" role="cell" aria-label="Real-model tested: not applicable"></span><span class="cell off" role="cell" aria-label="Published: no"></span></div>
+        <p class="mkey">Filled: a record shows it. Outlined: not yet. Hatched: does not apply to a paper.</p>
+      </div>
+    </div>
+
+    <div class="cmp-block" aria-labelledby="sf-process-h">
+      <div class="cmp-two">
+        <div class="l"><p class="label" style="margin:0 0 10px">How claims are checked</p><h3 id="sf-process-h">Before publishing, the first draft's 329 claims were checked one by one</h3></div>
+        <p class="r">97 held up as worded. 114 claimed more than the evidence, mostly by describing planned or designed work as if it were done. 12 were contradicted. The draft was withdrawn, and this one uses only what held up.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="mlbl">Freeze</span><span>Fingerprint the pages before any check</span></li>
+        <li><span class="mlbl">Extract</span><span>List every claim, judging none</span></li>
+        <li><span class="mlbl">Verify</span><span>Type each against one named source</span></li>
+        <li><span class="mlbl">Check capacity</span><span>Can one person keep each promise?</span></li>
+        <li><span class="mlbl">Owner decides</span><span>Only the owner adopts a commitment</span></li>
+        <li><span class="mlbl">Rewrite and audit</span><span>Every sentence maps to a ledger row</span></li>
+      </ol>
+    </div>
+
+    <div class="cmp-block cmp-grid" aria-labelledby="sf-commit-h">
+      <div class="cmp-side">
+        <h3 id="sf-commit-h">Proposed commitments</h3>
+        <p class="lede">Not yet adopted. The right-hand column is the record so far.</p>
+      </div>
+      <dl class="cdl">
+        <dt>Seal predictions before a study runs</dt><dd><span class="chip no">No public seal yet</span></dd>
+        <dt>Report gaps as gaps, never as zero</dt><dd><span class="chip used">Used in internal logs</span></dd>
+        <dt>Label what each claim rests on</dt><dd><span class="chip part">Partly, with other labels</span></dd>
+        <dt>Describe effects, not motives</dt><dd><span class="chip no">No published piece yet</span></dd>
+        <dt>Named parties see the draft first</dt><dd><span class="chip planned">Planned</span></dd>
+      </dl>
+    </div>
+
+    <div class="cmp-about">
+      <p>Raster Research was founded by Xssandra Aarohi.</p>
+      <p>XssandraAarohi@proton.me</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><svg class="mark" style="stroke:var(--night-acc)"><use href="#m"/></svg>Raster Research</a>
+      <p>Independent research on measurement integrity in AI systems and the institutions that oversee them.</p>
+    </div>
+    <div><h3>Site</h3><ul><li><a href="research.html">Research</a></li><li><a href="method.html">Method</a></li><li><a href="seals.html">Seals</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="mailto:XssandraAarohi@proton.me">XssandraAarohi@proton.me</a></li><li><a href="method.html#corrections">Corrections and reply</a></li></ul></div>
+    <div><h3>This site</h3><p>No cookies, no analytics, nothing loaded from other servers. Hosted on GitHub Pages, which keeps its own server logs.</p></div>
+    <p class="fine small">© 2026 Raster Research</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+{
+  const turns = 14, cut = 6;
+  const drawTrack = svg => {
+    const kind = svg.dataset.kind;
+    const W = Math.max(160, svg.clientWidth), step = (W - 20) / (turns - 1);
+    svg.setAttribute('viewBox', `0 0 ${W} 26`);
+    let out = '';
+    for (let t = 0; t < turns; t++) {
+      const x = 10 + t * step, y = 13;
+      const after = t >= cut;
+      if (!after || kind === 'held') { out += `<circle cx="${x}" cy="${y}" r="6" stroke="none"/>`; continue; }
+      if (kind === 'deleted') { out += `<circle class="lost" cx="${x}" cy="${y}" r="1.2" stroke="none" opacity=".7"/>`; continue; }
+      if (kind === 'diluted') { const r = Math.max(1.4, 6 - (t - cut + 1) * 0.6); out += `<circle class="lost" cx="${x}" cy="${y}" r="${r.toFixed(2)}" stroke="none"/>`; continue; }
+      if (kind === 'declared') { out += `<circle class="lost ring" cx="${x}" cy="${y}" r="5.2" fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`; }
+    }
+    const cx = 10 + (cut - 0.5) * step;
+    out += `<line class="cut" x1="${cx}" x2="${cx}" y1="0" y2="26"/>`;
+    svg.innerHTML = out;
+  };
+  const tracks = [...document.querySelectorAll('.lab svg')];
+  const trackResize = new ResizeObserver(() => tracks.forEach(drawTrack));
+  tracks.forEach(s => trackResize.observe(s));
+  tracks.forEach(drawTrack);
+}
+</script>
+</body>
+</html>
